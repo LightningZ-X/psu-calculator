@@ -4978,7 +4978,7 @@ html[data-theme="light"] {
 </script>
 <!-- js/db-psus.js -->
 <script>
-/* PSU specification audit: initial 2026-10-04; additions 2026-11-14.
+/* PSU specification audit: initial 2026-10-04; additions 2026-11-14, 2026-12-19.
  * Counts refer to supplied device-side connectors, not sockets on the PSU.
  * Prices are budget estimates, never live retailer quotes. Unknown cable ratings
  * remain null; an ATX version does not imply a 600 W cable or a 16-pin cable.
@@ -5155,8 +5155,72 @@ html[data-theme="light"] {
     1, 3, 2, 5, 600, 2, 0, 'https://www.asus.com/motherboards-components/power-supply-units/prime/prime-850g/techspec/', 'PRIME-850G / 当前ATX 3.1规格页',
     { connector16Type: '12V-2x6', rail12vWatts: 846, additionalSources: ['https://www.asus.com/motherboards-components/power-supply-units/prime/prime-850g/'], note: 'CPU双接头为同一线束；850G产品介绍页明确随附16-pin线支持600W，不外推到750G。' });
 
+  var decCheckedAt = '2026-12-19';
+  function addDec() {
+    add.apply(null, arguments);
+    var p = rows[rows.length - 1];
+    p.checkedAt = decCheckedAt;
+    p.note = (p.note ? p.note + ' ' : '') + '本轮未采集参考价，价格未知。';
+  }
+  // 6 款旧待核 ID 补录转正
+  addDec('seasonic-vertex-gx1200', ss, 'VERTEX GX', 'VERTEX GX-1200（ATX 3.1/3.0）', 1200, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, 18, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX GX-1200，保留原ID',
+    { connector16Type: '12V-2x6', rail12vWatts: 1200, note: '旧待核ID补齐官方规格；现售批次为ATX 3.1 / 12V-2x6，早期批次为ATX 3.0，购买时核对包装。' });
+  addDec('asus-tuf-1000g', '华硕 ASUS', 'TUF GAMING', 'TUF GAMING 1000W Gold', 1000, '金牌', 'ATX 3.0', '全模组',
+    1, 4, 2, 5, 600, null, 0, 'https://www.asus.com/power-supply-units/tuf-gaming/', 'TUF-GAMING-1000G，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；支持600W 16-pin供电，部分新批次升级ATX 3.1。' });
+  addDec('asus-tuf-1200g', '华硕 ASUS', 'TUF GAMING', 'TUF GAMING 1200W Gold', 1200, '金牌', 'ATX 3.0', '全模组',
+    2, 3, 2, 5, [600, 600], null, 0, 'https://www.asus.com/power-supply-units/tuf-gaming/', 'TUF-GAMING-1200G，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；官网规格配备双16-pin线缆（2×600W）。' });
+  addDec('asus-rog-strix-1000', '华硕 ASUS', 'ROG STRIX', 'ROG STRIX 1000W Gold Aura Edition', 1000, '金牌', 'ATX 3.0', '全模组',
+    1, 4, 2, 5, 600, null, 0, 'https://rog.asus.com/power-supply-units/rog-strix/', 'ROG-STRIX-1000G-AURA-GAMING，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；PCIe 8pin总数含随附16-pin转双8pin线，不代表可与16-pin同时满用。' });
+  addDec('deepcool-px1200g', dc, 'PX-G', 'PX1200G', 1200, '金牌', 'ATX 3.0', '全模组',
+    1, 3, 2, 8, 600, 3, 0, 'https://www.deepcool.com/products/PowerSupplyUnits/power-supply-units/PX1200G-ATX3.0-1200W-Power-Supply/2023/17111.shtml', 'R-PXC00G-FC0B，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；新批次陆续升级ATX 3.1 / 12V-2x6，按包装核对。' });
+  addDec('fsp-hydro-ptm-x-1000', '全汉 FSP', 'HYDRO PTM X PRO', 'HYDRO PTM X PRO 1000W（ATX 3.0）', 1000, '铂金', 'ATX 3.0', '全模组',
+    1, 3, 2, 8, 600, null, 0, 'https://www.fsplifestyle.com/en/product/HYDROPTMXPRO1000W_GEN5.html', 'HPT3-1000M, Gen5，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；130mm短机身，PCIe 6+2按保守3头计（部分批次含4头）。' });
+  // 12 款全新热门电源
+  addDec('corsair-rm750x-2024', corsair, 'RMx 2024', 'RM750x（2024 / ATX 3.1）', 750, '金牌', 'ATX 3.1', '全模组',
+    1, 2, 2, 8, 600, 2, 0, 'https://www.corsair.com/us/en/p/psu/cp-9020270-na/rm750x-fully-modular-power-supply', '2024 / CP-9020270',
+    { efficiency: 'Cybenetics 金牌', connector16Type: '12V-2x6', rail12vWatts: 750, note: '2024改款自带原生12V-2x6(600W)与手动风扇旋钮，勿与2021旧款混用。' });
+  addDec('corsair-rm850x-2024', corsair, 'RMx 2024', 'RM850x（2024 / ATX 3.1）', 850, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, 8, 600, 3, 0, 'https://www.corsair.com/c/psu-rmx-series', '2024 / CP-9020271',
+    { efficiency: 'Cybenetics 金牌', connector16Type: '12V-2x6', rail12vWatts: 849.6, note: '2024改款自带原生12V-2x6(600W)与3根独立PCIe线，勿与2021旧款混用。' });
+  addDec('corsair-rm1000x-2024', corsair, 'RMx 2024', 'RM1000x（2024 / ATX 3.1）', 1000, '金牌', 'ATX 3.1', '全模组',
+    1, 4, 2, 12, 600, 4, 0, 'https://www.corsair.com/c/psu-rmx-series', '2024 / CP-9020272',
+    { efficiency: 'Cybenetics 金牌', connector16Type: '12V-2x6', rail12vWatts: 1000, note: '2024改款自带原生12V-2x6(600W)与4根独立PCIe线，勿与2021旧款混用。' });
+  addDec('seasonic-vertex-gx850', ss, 'VERTEX GX', 'VERTEX GX-850（ATX 3.1）', 850, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, null, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX GX-850 / ATX 3.1',
+    { connector16Type: '12V-2x6', rail12vWatts: 840, note: 'SATA随附总数未单独核实拆表，暂留未知；标配600W 12V-2x6线缆。' });
+  addDec('seasonic-vertex-gx1000', ss, 'VERTEX GX', 'VERTEX GX-1000（ATX 3.1）', 1000, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, 18, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX GX-1000 / ATX 3.1',
+    { connector16Type: '12V-2x6', rail12vWatts: 996, note: '现售批次为ATX 3.1 / 12V-2x6，18个SATA含2个SATA 3.3接口。' });
+  addDec('seasonic-vertex-px1200', ss, 'VERTEX PX', 'VERTEX PX-1200（ATX 3.1）', 1200, '铂金', 'ATX 3.1', '全模组',
+    1, 3, 2, 18, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX PX-1200 / ATX 3.1',
+    { connector16Type: '12V-2x6', rail12vWatts: 1200, note: '80 PLUS 铂金，现售批次为ATX 3.1 / 12V-2x6。' });
+  addDec('asus-rog-loki-850p', '华硕 ASUS', 'ROG LOKI', 'ROG LOKI 850W Platinum (SFX-L)', 850, '铂金', 'ATX 3.0', '全模组',
+    1, 3, 2, 6, 600, null, 0, 'https://rog.asus.com/power-supply-units/rog-loki/', 'ROG-LOKI-850P-SFX-L-GAMING',
+    { formFactor: 'SFX-L', connector16Type: '12VHPWR', note: 'SFX-L规格（长125mm），装入纯SFX小机箱前请核对电源限长；随附600W 16-pin线缆。' });
+  addDec('asus-rog-loki-1000p', '华硕 ASUS', 'ROG LOKI', 'ROG LOKI 1000W Platinum (SFX-L)', 1000, '铂金', 'ATX 3.0', '全模组',
+    1, 3, 2, 6, 600, null, 0, 'https://rog.asus.com/power-supply-units/rog-loki/', 'ROG-LOKI-1000P-SFX-L-GAMING',
+    { formFactor: 'SFX-L', connector16Type: '12VHPWR', note: 'SFX-L规格（长125mm），装入纯SFX小机箱前请核对电源限长；随附600W 16-pin线缆。' });
+  addDec('bequiet-sp12-850', '德商德静界 be quiet!', 'Straight Power 12', 'Straight Power 12 850W', 850, '铂金', 'ATX 3.0', '全模组',
+    1, 4, 2, 9, 600, 2, 0, 'https://www.bequiet.com/en/powersupply/4106', 'BN337 / ATX 3.0',
+    { connector16Type: '12VHPWR', rail12vWatts: 849.6, note: '160mm机身，单12VHPWR(600W)；SATA数量按标准包装计。' });
+  addDec('bequiet-sp12-1000', '德商德静界 be quiet!', 'Straight Power 12', 'Straight Power 12 1000W', 1000, '铂金', 'ATX 3.0', '全模组',
+    1, 4, 2, 11, 600, 2, 0, 'https://www.bequiet.com/en/powersupply/4106', 'BN338 / ATX 3.0',
+    { connector16Type: '12VHPWR', rail12vWatts: 999.6, note: '160mm机身，单12VHPWR(600W)；SATA数量按标准包装计。' });
+  addDec('bequiet-sp12-1200', '德商德静界 be quiet!', 'Straight Power 12', 'Straight Power 12 1200W', 1200, '铂金', 'ATX 3.0', '全模组',
+    2, 4, 2, 11, [600, 600], 2, 0, 'https://www.bequiet.com/en/powersupply/4106', 'BN339 / ATX 3.0',
+    { connector16Type: '12VHPWR', rail12vWatts: 1200, note: '180mm机身，原生双12VHPWR(2×600W)，适合双16-pin旗舰卡。' });
+  addDec('fsp-hydro-ti-pro-1000', '全汉 FSP', 'Hydro Ti PRO', 'Hydro Ti PRO 1000W（钛金）', 1000, '钛金', 'ATX 3.0', '全模组',
+    1, 5, 2, 8, 600, null, 0, 'https://www.fsplifestyle.com/en/product/HydroTiPRO1000W.html', 'HTI-1000M, Gen5',
+    { connector16Type: '12VHPWR', note: '80 PLUS 钛金，150mm短机身；后续批次升级ATX 3.1 / 12V-2x6，按包装核对。' });
+
   root.HWDB_PSU_AUDIT = {
-    checkedAt: latestCheckedAt,
+    checkedAt: decCheckedAt,
     apply: function (legacy, sources) {
       var audited = {};
       rows.forEach(function (p) {
@@ -5185,7 +5249,7 @@ html[data-theme="light"] {
 <script>
 /* ============================================================================
  *  硬件功耗数据库  HWDB  ——  主装配文件
- *  数据版本: 2026.11.1   本轮扩充: 2026-11-14；电源核对日期按条目记录
+ *  数据版本: 2026.12.1   本轮扩充: 2026-12-19；电源核对日期按条目记录
  *  （下面 meta 里那两项才是界面与导出真正读的值，改数据时两处一起改。
  *    这里以前写的是 2026.09.7 / 2026-09-14，已经跟 meta 对不上了。）
  * ----------------------------------------------------------------------------
@@ -5218,6 +5282,78 @@ html[data-theme="light"] {
 
   /* ------------------------------------------------------------------ 来源 */
   var SOURCES = {
+    /* --- 2026-12-19 主板官方规格 --- */
+    msiB860mMortar: { label: 'MSI MAG B860M MORTAR WIFI 官方规格页', url: 'https://www.msi.com/Motherboard/MAG-B860M-MORTAR-WIFI/Specification' },
+    asusTufZ890Plus: { label: 'ASUS TUF GAMING Z890-PLUS WIFI 官方规格页', url: 'https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/' },
+    asusStrixB860i: { label: 'ASUS ROG STRIX B860-I GAMING WIFI 官方规格页', url: 'https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/' },
+    asrockZ890Steel: { label: 'ASRock Z890 Steel Legend WiFi 官方手册', url: 'https://download.asrock.com/Manual/Z890%20Steel%20Legend%20WiFi.pdf' },
+    msiB760mMortar2: { label: 'MSI MAG B760M MORTAR WIFI II 官方规格页', url: 'https://www.msi.com/Motherboard/MAG-B760M-MORTAR-WIFI-II/Specification' },
+    asusTufB760m2: { label: 'ASUS TUF GAMING B760M-PLUS WIFI II 官方规格页', url: 'https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760m-plus-wifi-ii/techspec/' },
+    asusStrixZ790i: { label: 'ASUS ROG STRIX Z790-I GAMING WIFI 官方手册', url: 'https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z790-I_GAMING_WIFI/E21241_ROG_STRIX_Z790-I_GAMING_WIFI_UM_V2_WEB.pdf' },
+    gigaZ790EliteAx: { label: 'GIGABYTE Z790 AORUS ELITE AX (rev. 1.0) 官方规格页', url: 'https://www.gigabyte.com/us/Motherboard/Z790-AORUS-ELITE-AX-rev-10/sp' },
+    asusTufB850m: { label: 'ASUS TUF GAMING B850M-PLUS WIFI 官方规格页', url: 'https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850m-plus-wifi/techspec/' },
+    msiB850mMortar: { label: 'MSI MAG B850M MORTAR WIFI 官方规格页', url: 'https://www.msi.com/Motherboard/MAG-B850M-MORTAR-WIFI/Specification' },
+    msiX870Tomahawk: { label: 'MSI MAG X870 TOMAHAWK WIFI 官方规格页', url: 'https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification' },
+    asrockX870eNova: { label: 'ASRock Phantom Gaming X870E Nova WiFi 官方支持页', url: 'https://www.asrock.com/support/cpu.asp?s=AM5&u=808' },
+    msiB650mMortar: { label: 'MSI MAG B650M MORTAR WIFI 官方规格页', url: 'https://www.msi.com/Motherboard/MAG-B650M-MORTAR-WIFI/Specification' },
+    asusStrixB850i: { label: 'ASUS ROG STRIX B850-I GAMING WIFI 官方规格页', url: 'https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/' },
+    msiB550mMortar: { label: 'MSI MAG B550M MORTAR WIFI 官方产品页', url: 'https://www.msi.com/Motherboard/MAG-B550M-MORTAR-WIFI' },
+    asusTufB550m2: { label: 'ASUS TUF GAMING B550M-PLUS WIFI II 官方产品页', url: 'https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550m-plus-wifi-ii/' },
+    /* --- 2026-12-19 散热器官方规格 --- */
+    arcticLf3_360: { label: 'ARCTIC Liquid Freezer III 360 官方规格（水泵0.35A+VRM扇0.05A+3×P12 0.10A）', url: 'https://www.arctic.de/en/Liquid-Freezer-III-360/ACFRE00136A' },
+    arcticLf3_240: { label: 'ARCTIC Liquid Freezer III 240 官方规格（水泵0.35A+VRM扇0.05A+2×P12 0.10A）', url: 'https://www.arctic.de/en/Liquid-Freezer-III-240/ACFRE00134A' },
+    arcticLf3_280: { label: 'ARCTIC Liquid Freezer III 280 官方规格（水泵0.35A+VRM扇0.05A+2×P14 0.12A）', url: 'https://www.arctic.de/en/Liquid-Freezer-III-280/ACFRE00135A' },
+    arcticLf3_420: { label: 'ARCTIC Liquid Freezer III 420 官方规格（水泵0.35A+VRM扇0.05A+3×P14 0.12A）', url: 'https://www.arctic.de/en/Liquid-Freezer-III-420/ACFRE00137A' },
+    deepcoolLS720SE: { label: 'DeepCool LS720 SE 官方规格（水泵4.56W，每只风扇3.0W）', url: 'https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-High-Performance-360mm-Liquid-CPU-Cooler/2023/17215.shtml' },
+    deepcoolLS520SE: { label: 'DeepCool LS520 SE 官方规格（水泵4.56W，每只风扇3.0W）', url: 'https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-SE-High-Performance-240mm-Liquid-CPU-Cooler/2023/17214.shtml' },
+    deepcoolLT720: { label: 'DeepCool LT720 官方规格（水泵4.56W，每只风扇2.64W）', url: 'https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT720-360mm-Liquid-CPU-Cooler/2022/16310.shtml' },
+    thermalrightFN360: { label: 'Thermalright Frozen Notte 360 BLACK ARGB 官方规格（含灯光保守估算）', url: 'https://www.thermalright.com/product/frozen-notte-360-black-argb/' },
+    thermalrightPS120EVO: { label: 'Thermalright Phantom Spirit 120 EVO 官方规格（双TL-K12，含灯光保守估算）', url: 'https://www.thermalright.com/product/phantom-spirit-120-evo/' },
+    thermalrightPA140: { label: 'Thermalright Peerless Assassin 140 BLACK 官方规格（140+120混合双扇估算）', url: 'https://www.thermalright.com/product/peerless-assassin-140-black/' },
+    thermalrightAXP90X47: { label: 'Thermalright AXP90-X47 FULL 官方规格（TL-9015R 0.18A按12V折算）', url: 'https://www.thermalright.com/product/axp90-x47-full/' },
+    noctuaL12S: { label: 'Noctua NH-L12S 官方规格（NF-A12x15 PWM 最大输入1.56W）', url: 'https://www.noctua.at/en/products/nh-l12s/specifications' },
+    noctuaL9aAM5: { label: 'Noctua NH-L9a-AM5 官方规格（仅AM5，NF-A9x14 HS-PWM 最大输入2.52W）', url: 'https://www.noctua.at/en/products/nh-l9a-am5/specifications' },
+    bequietDRP5: { label: 'be quiet! Dark Rock Pro 5 官方规格（120mm 2.40W + 135mm 3.36W）', url: 'https://www.bequiet.com/en/cpucooler/4466' },
+    arcticFreezer36: { label: 'ARCTIC Freezer 36 Black 官方规格（双P12 PWM PST，各12V/0.10A）', url: 'https://www.arctic.de/en/Freezer-36-Black/ACFRE00123A' },
+    /* --- 2026-12-19 风扇官方规格 --- */
+    phanteksT30: { label: 'Phanteks T30-120 官方规格（12V / 最大0.36A，4.32W）', url: 'https://phanteks.com/product/t30-120/' },
+    bequietSW4_120: { label: 'be quiet! Silent Wings 4 120mm PWM high-speed 官方规格（2.40W）', url: 'https://www.bequiet.com/en/casefans/3704' },
+    bequietSW4Pro120: { label: 'be quiet! Silent Wings Pro 4 120mm PWM 官方规格（3.60W）', url: 'https://www.bequiet.com/en/casefans/3695' },
+    bequietSW4_140: { label: 'be quiet! Silent Wings 4 140mm PWM high-speed 官方规格（4.80W）', url: 'https://www.bequiet.com/en/casefans/3709' },
+    arcticP14Max: { label: 'ARCTIC P14 Max 官方规格（12V / 0.35A，4.2W）', url: 'https://www.arctic.de/en/P14-Max/ACFAN00287A' },
+    arcticP12Argb: { label: 'ARCTIC P12 PWM PST A-RGB 官方规格（电机1.32W + 5V ARGB 2.0W）', url: 'https://www.arctic.de/en/P12-PWM-PST-A-RGB/ACFAN00231A' },
+    deepcoolFK120: { label: 'DeepCool FK120 官方规格（12V / 0.12A，1.44W）', url: 'https://www.deepcool.com/products/Cooling/fans/FK120-High-Performance-120mm-PWM-Fan/2021/15210.shtml' },
+    deepcoolFT12: { label: 'DeepCool FT12 官方规格（12V / 0.30A，3.60W）', url: 'https://www.deepcool.com/products/Cooling/fans/FT12-120mm-Performance-Fan/2024/19026.shtml' },
+    thermalrightTLB12: { label: 'Thermalright TL-B12 官方规格（标准版 2150RPM，0.16A按12V折算）', url: 'https://www.thermalright.com/product/tl-b12/' },
+    thermalrightTLC12BV2: { label: 'Thermalright TL-C12B V2 官方规格（12V / 0.12A按12V折算）', url: 'https://www.thermalright.com/product/tl-c12b-v2/' },
+    lianliUniFanTL: { label: 'Lian Li UNI FAN TL 120 官方规格（标准无屏版，含灯光保守预算）', url: 'https://lian-li.com/product/uni-fan-tl/' },
+    corsairRS120: { label: 'Corsair RS120 120mm PWM 官方规格（峰值电流0.40A，4.8W）', url: 'https://www.corsair.com/us/en/p/case-fans/co-9050180-ww/rs120-120mm-pwm-fan' },
+    /* --- 2026-12-19 机箱官方规格 --- */
+    lianliLancool216: { label: 'Lian Li LANCOOL 216 官方产品页（无RGB原版）', url: 'https://lian-li.com/product/lancool-216/' },
+    lianliLancool207: { label: 'Lian Li LANCOOL 207 官方产品页', url: 'https://lian-li.com/product/lancool-207/' },
+    lianliA3Matx: { label: 'Lian Li DAN Cases A3-mATX 官方产品页', url: 'https://lian-li.com/product/a3-matx/' },
+    asusAp201: { label: 'ASUS Prime AP201 官方规格页', url: 'https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/' },
+    jonsboZ20: { label: 'JONSBO 乔思伯 Z20 官方产品页', url: 'https://www.jonsbo.com/products/Z20Black.html' },
+    jonsboD31Mesh: { label: 'JONSBO 乔思伯 D31 MESH 官方产品页（无副屏版）', url: 'https://www.jonsbo.com/products/D31MESHBlack.html' },
+    fractalTerra: { label: 'Fractal Design Terra 官方产品页', url: 'https://www.fractal-design.com/products/cases/terra/terra/terra-jade/' },
+    fractalTorrent: { label: 'Fractal Design Torrent 官方产品页（无RGB原版）', url: 'https://www.fractal-design.com/products/cases/torrent/torrent/black-tg-dark-tint/' },
+    nzxtH5Flow2024: { label: 'NZXT H5 Flow (2024) 官方产品页', url: 'https://nzxt.com/product/h5-flow' },
+    nzxtH6Flow: { label: 'NZXT H6 Flow 官方产品页（无RGB原版）', url: 'https://nzxt.com/product/h6-flow' },
+    nzxtH9Flow: { label: 'NZXT H9 Flow 官方产品页', url: 'https://nzxt.com/product/h9-flow' },
+    corsair4000DAirflow: { label: 'Corsair 4000D AIRFLOW 官方产品页', url: 'https://www.corsair.com/us/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww' },
+    corsair5000DAirflow: { label: 'Corsair 5000D AIRFLOW 官方产品页', url: 'https://www.corsair.com/us/en/p/pc-cases/cc-9011210-ww/5000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011210-ww' },
+    antecFlux: { label: 'Antec FLUX 官方产品页', url: 'https://www.antec.com/product/case/flux' },
+    /* --- 2026-12-19 存储官方规格 --- */
+    samsung990EvoPlus: { label: 'Samsung 990 EVO Plus 官方规格（1TB 4.3W / 2TB 4.6W / 4TB 5.5W）', url: 'https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-evo-plus/' },
+    wdSn850x: { label: 'WD_BLACK SN850X 官方规格（4TB 高负载约 8.5W）', url: 'https://www.westerndigital.com/products/internal-drives/wd-black-sn850x-nvme-ssd' },
+    wdSn770: { label: 'WD_BLACK SN770 官方规格（1TB / 2TB 峰值 5.9W）', url: 'https://www.westerndigital.com/products/internal-drives/wd-black-sn770-nvme-ssd' },
+    zhitaiTiPro9000: { label: '致态 TiPro9000 PCIe 5.0 规格与评测功耗（SM2508 低功耗方案）', url: 'https://www.zhitai.com.cn/' },
+    zhitaiTiPlus7100: { label: '致态 TiPlus7100 PCIe 4.0 官方规格（无缓方案）', url: 'https://www.zhitai.com.cn/' },
+    kioxiaG3: { label: 'KIOXIA EXCERIA PLUS G3 官方规格（1TB 典型 4.9W）', url: 'https://www.kioxia.com/en-jp/personal/ssd/exceria-plus-g3.html' },
+    crucialT705: { label: 'Crucial T705 PCIe 5.0 规格与实测功耗（4TB 高负载约 11.5W）', url: 'https://www.crucial.com/products/ssd/crucial-t705-ssd' },
+    crucialP3Plus: { label: 'Crucial P3 Plus PCIe 4.0 规格（2TB 约 4.5W）', url: 'https://www.crucial.com/products/ssd/crucial-p3-plus-ssd' },
+    seagateIronwolfPro: { label: 'Seagate IronWolf Pro 16TB 数据表（工作 7.8W / 启动峰值约 24W）', url: 'https://www.seagate.com/products/nas-drives/ironwolf-hard-drive/' },
+    wdRedPlus: { label: 'WD Red Plus 8TB (WD80EFPX) 数据表（工作 5.5W / 启动峰值约 21W）', url: 'https://www.westerndigital.com/products/internal-drives/wd-red-plus-sata-3-5-hdd' },
     kingstonKC600: { label: 'Kingston KC600 官方数据表（2.5英寸SATA版，最大写入3.2W）', url: 'https://www.kingston.com/datasheets/KC600_en.pdf' },
     thermalrightPS120SE: { label: 'Thermalright Phantom Spirit 120 SE 官方规格（风扇0.20A；按12V折算功耗预算）', url: 'https://www.thermalright.com/product/phantom-spirit-120-se/' },
     thermalrightAX120AM: { label: 'Thermalright Assassin X 120 Refined SE AM4/AM5 官方规格（仅AMD扣具版）', url: 'https://www.thermalright.com/product/assassin-x-120-refined-se-am4am5/' },
@@ -6003,6 +6139,106 @@ html[data-theme="light"] {
       note: '入门级 A520，不支持 PCIe 4.0，搭配 5600G 等 APU 组建办公机常见。' }
   ];
 
+  /* 2026-12-19：扩充各平台主流 ATX / M-ATX / ITX 主板；M.2、VRM、内存上限取自官方规格页，自身功耗为估算值。 */
+  MOTHERBOARDS = MOTHERBOARDS.concat([
+    { id: 'msi-b860m-mortar', brand: '微星 MSI', model: 'MAG B860M MORTAR WIFI',
+      chipset: 'B860', socket: 'LGA1851', formFactor: 'M-ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 9200,
+      pcieGen: '5.0 x16', m2Slots: 3, m2Gen5: 1, vrm: '12+1+1+1 (60A)',
+      watts: 17, price: 0, confidence: 'estimate', source: 'msiB860mMortar',
+      note: 'M.2/VRM/内存规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asus-tuf-z890-plus', brand: '华硕 ASUS', model: 'TUF GAMING Z890-PLUS WIFI',
+      chipset: 'Z890', socket: 'LGA1851', formFactor: 'ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 192, ramSpeedMax: 8000,
+      pcieGen: '5.0 x16', m2Slots: 4, m2Gen5: 1, vrm: '16+1+2+1 (80A)',
+      watts: 24, price: 0, confidence: 'estimate', source: 'asusTufZ890Plus',
+      note: 'M.2/VRM/内存规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asus-b860i-strix', brand: '华硕 ASUS', model: 'ROG STRIX B860-I GAMING WIFI',
+      chipset: 'B860', socket: 'LGA1851', formFactor: 'ITX',
+      ramType: 'DDR5', ramSlots: 2, maxRam: 128, ramSpeedMax: 9066,
+      pcieGen: '5.0 x16', m2Slots: 2, m2Gen5: 1, vrm: '10+1+2+1 (80A)',
+      watts: 16, price: 0, confidence: 'estimate', source: 'asusStrixB860i',
+      note: 'LGA1851 ITX 主板；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asrock-z890-steel-legend', brand: '华擎 ASRock', model: 'Z890 Steel Legend WiFi',
+      chipset: 'Z890', socket: 'LGA1851', formFactor: 'ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 9466,
+      pcieGen: '5.0 x16', m2Slots: 4, m2Gen5: 1, vrm: '18+1+1+1+1 (80A)',
+      watts: 25, price: 0, confidence: 'estimate', source: 'asrockZ890Steel',
+      note: '规格取自官方手册，主板自身功耗为估算；参考价未采集。' },
+    { id: 'msi-b760m-mortar-ii', brand: '微星 MSI', model: 'MAG B760M MORTAR WIFI II',
+      chipset: 'B760', socket: 'LGA1700', formFactor: 'M-ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 7800,
+      pcieGen: '5.0 x16', m2Slots: 3, m2Gen5: 0, vrm: '12+1+1 (75A)',
+      watts: 16, price: 0, confidence: 'estimate', source: 'msiB760mMortar2',
+      note: 'DDR5 版本（3 个 PCIe 4.0 M.2）；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asus-tuf-b760m-plus-ii', brand: '华硕 ASUS', model: 'TUF GAMING B760M-PLUS WIFI II',
+      chipset: 'B760', socket: 'LGA1700', formFactor: 'M-ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 192, ramSpeedMax: 7200,
+      pcieGen: '5.0 x16', m2Slots: 3, m2Gen5: 0, vrm: '12+1 (50A)',
+      watts: 16, price: 0, confidence: 'estimate', source: 'asusTufB760m2',
+      note: 'DDR5 重炮手二代（3 个 PCIe 4.0 M.2）；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asus-z790i-strix', brand: '华硕 ASUS', model: 'ROG STRIX Z790-I GAMING WIFI',
+      chipset: 'Z790', socket: 'LGA1700', formFactor: 'ITX',
+      ramType: 'DDR5', ramSlots: 2, maxRam: 96, ramSpeedMax: 7600,
+      pcieGen: '5.0 x16', m2Slots: 2, m2Gen5: 1, vrm: '10+1+1 (110A)',
+      watts: 20, price: 0, confidence: 'estimate', source: 'asusStrixZ790i',
+      note: 'LGA1700 旗舰 ITX；规格取自官方手册，主板自身功耗为估算；参考价未采集。' },
+    { id: 'gigabyte-z790-elite-ax', brand: '技嘉 GIGABYTE', model: 'Z790 AORUS ELITE AX',
+      chipset: 'Z790', socket: 'LGA1700', formFactor: 'ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 7600,
+      pcieGen: '5.0 x16', m2Slots: 4, m2Gen5: 0, vrm: '16+2+1 (90A)',
+      watts: 24, price: 0, confidence: 'estimate', source: 'gigaZ790EliteAx',
+      note: 'rev. 1.0 DDR5 版（4 个 PCIe 4.0 M.2）；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asus-tuf-b850m-plus', brand: '华硕 ASUS', model: 'TUF GAMING B850M-PLUS WIFI',
+      chipset: 'B850', socket: 'AM5', formFactor: 'M-ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 8000,
+      pcieGen: '5.0 x16', m2Slots: 3, m2Gen5: 1, vrm: '14+2+1 (80A)',
+      watts: 17, price: 0, confidence: 'estimate', source: 'asusTufB850m',
+      note: 'AM5 热门 M-ATX 重炮手；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'msi-b850m-mortar', brand: '微星 MSI', model: 'MAG B850M MORTAR WIFI',
+      chipset: 'B850', socket: 'AM5', formFactor: 'M-ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 8200,
+      pcieGen: '5.0 x16', m2Slots: 3, m2Gen5: 2, vrm: '12+2+1 (60A)',
+      watts: 17, price: 0, confidence: 'estimate', source: 'msiB850mMortar',
+      note: '双 Gen5 M.2；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'msi-x870-tomahawk', brand: '微星 MSI', model: 'MAG X870 TOMAHAWK WIFI',
+      chipset: 'X870', socket: 'AM5', formFactor: 'ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 8400,
+      pcieGen: '5.0 x16', m2Slots: 4, m2Gen5: 2, vrm: '14+2+1 (80A)',
+      watts: 22, price: 0, confidence: 'estimate', source: 'msiX870Tomahawk',
+      note: '规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asrock-x870e-nova', brand: '华擎 ASRock', model: 'Phantom Gaming X870E Nova WiFi',
+      chipset: 'X870E', socket: 'AM5', formFactor: 'ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 8200,
+      pcieGen: '5.0 x16', m2Slots: 5, m2Gen5: 1, vrm: '20+2+1 (110A)',
+      watts: 28, price: 0, confidence: 'estimate', source: 'asrockX870eNova',
+      note: '5 个 M.2 插槽不与显卡 PCIe 5.0 x16 抢通道；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'msi-b650m-mortar', brand: '微星 MSI', model: 'MAG B650M MORTAR WIFI',
+      chipset: 'B650', socket: 'AM5', formFactor: 'M-ATX',
+      ramType: 'DDR5', ramSlots: 4, maxRam: 256, ramSpeedMax: 7600,
+      pcieGen: '4.0 x16', m2Slots: 2, m2Gen5: 0, vrm: '12+2+1 (80A)',
+      watts: 16, price: 0, confidence: 'estimate', source: 'msiB650mMortar',
+      note: '经典 AM5 M-ATX；PCIe 4.0 x16 与双 Gen4 M.2，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asus-b850i-strix', brand: '华硕 ASUS', model: 'ROG STRIX B850-I GAMING WIFI',
+      chipset: 'B850', socket: 'AM5', formFactor: 'ITX',
+      ramType: 'DDR5', ramSlots: 2, maxRam: 128, ramSpeedMax: 8400,
+      pcieGen: '5.0 x16', m2Slots: 2, m2Gen5: 2, vrm: '10+2+1 (90A)',
+      watts: 16, price: 0, confidence: 'estimate', source: 'asusStrixB850i',
+      note: '双 Gen5 M.2 ITX 主板；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'msi-b550m-mortar-wifi', brand: '微星 MSI', model: 'MAG B550M MORTAR WIFI',
+      chipset: 'B550', socket: 'AM4', formFactor: 'M-ATX',
+      ramType: 'DDR4', ramSlots: 4, maxRam: 128, ramSpeedMax: 4400,
+      pcieGen: '4.0 x16', m2Slots: 2, m2Gen5: 0, vrm: '8+2+1 (60A)',
+      watts: 15, price: 0, confidence: 'estimate', source: 'msiB550mMortar',
+      note: '经典 AM4 迫击炮；规格取自官网，主板自身功耗为估算；参考价未采集。' },
+    { id: 'asus-tuf-b550m-plus-ii', brand: '华硕 ASUS', model: 'TUF GAMING B550M-PLUS WIFI II',
+      chipset: 'B550', socket: 'AM4', formFactor: 'M-ATX',
+      ramType: 'DDR4', ramSlots: 4, maxRam: 128, ramSpeedMax: 4866,
+      pcieGen: '4.0 x16', m2Slots: 2, m2Gen5: 0, vrm: '8+2 (50A)',
+      watts: 15, price: 0, confidence: 'estimate', source: 'asusTufB550m2',
+      note: 'AM4 重炮手二代；规格取自官网，主板自身功耗为估算；参考价未采集。' }
+  ]);
+
   /* ========================================================== 内存 ======== */
   var RAM = [
     { id: 'ddr5-6000-16x2-kf', brand: '金士顿 Kingston', model: 'FURY Beast DDR5-6000 CL30',
@@ -6137,6 +6373,50 @@ html[data-theme="light"] {
       speed: 3200, capacityPerStick: 32, sticks: 2, rgb: false, wattsPerStick: 2.8,
       price: 399, confidence: 'estimate', source: 'tpuGpuDb', type: 'DDR4' }
   ];
+
+  /* 2026-12-19：补齐 24GB/48GB/64GB 非二进制大容量套条、CUDIMM 与热门 DDR4 套条。 */
+  RAM = RAM.concat([
+    { id: 'ddr5-6000-24x2-gskill-neo', brand: '芝奇 G.SKILL', model: 'Trident Z5 Neo RGB DDR5-6000 CL28 (24GB×2)',
+      speed: 6000, capacityPerStick: 24, sticks: 2, rgb: true, wattsPerStick: 4.6,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '24GB 非二进制大容量套条，含 RGB 灯光按单条 4.6W 估算；参考价未采集。' },
+    { id: 'ddr5-6000-24x2-kbg-star', brand: '金百达 KINGBANK', model: '星刃 DDR5-6000 CL28 (24GB×2)',
+      speed: 6000, capacityPerStick: 24, sticks: 2, rgb: false, wattsPerStick: 3.6,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '无灯 48GB 套条，按单条 3.6W 估算；参考价未采集。' },
+    { id: 'ddr5-6400-24x2-kbg-star', brand: '金百达 KINGBANK', model: '星刃 RGB DDR5-6400 CL32 (24GB×2)',
+      speed: 6400, capacityPerStick: 24, sticks: 2, rgb: true, wattsPerStick: 4.6,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '含 RGB 灯光按单条 4.6W 估算；参考价未采集。' },
+    { id: 'ddr5-6000-48x2-corsair-veng', brand: '海盗船 Corsair', model: 'Vengeance DDR5-6000 CL30 (48GB×2)',
+      speed: 6000, capacityPerStick: 48, sticks: 2, rgb: false, wattsPerStick: 4.2,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '96GB 生产力套条，按单条 4.2W 估算；参考价未采集。' },
+    { id: 'ddr5-6400-48x2-kf-renegade', brand: '金士顿 Kingston', model: 'FURY Renegade DDR5-6400 CL32 (48GB×2)',
+      speed: 6400, capacityPerStick: 48, sticks: 2, rgb: false, wattsPerStick: 4.6,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '96GB 高频套条，按单条 4.6W 估算；参考价未采集。' },
+    { id: 'ddr5-5600-64x2-crucial-pro', brand: '美光 Crucial', model: 'PRO DDR5-5600 CL46 (64GB×2)',
+      speed: 5600, capacityPerStick: 64, sticks: 2, rgb: false, wattsPerStick: 4.5,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '128GB 双条生产力套装，按单条 4.5W 估算；参考价未采集。' },
+    { id: 'ddr5-6000-32x2-team-create', brand: '十铨 TeamGroup', model: 'T-CREATE EXPERT DDR5-6000 CL30 (32GB×2)',
+      speed: 6000, capacityPerStick: 32, sticks: 2, rgb: false, wattsPerStick: 3.6,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '矮马甲无灯设计，适合双塔风冷避让；参考价未采集。' },
+    { id: 'ddr5-8400-24x2-kf-cudimm', brand: '金士顿 Kingston', model: 'FURY Renegade CUDIMM DDR5-8400 CL40 (24GB×2)',
+      speed: 8400, capacityPerStick: 24, sticks: 2, rgb: false, wattsPerStick: 6.2,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: 'CUDIMM 带时钟驱动芯片，适合 Intel LGA1851 平台高频运行；参考价未采集。' },
+    { id: 'ddr4-3600-16x2-kbg-silver', brand: '金百达 KINGBANK', model: '银爵 DDR4-3600 CL18 (16GB×2)',
+      type: 'DDR4', speed: 3600, capacityPerStick: 16, sticks: 2, rgb: false, wattsPerStick: 2.6,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: 'AM4 / LGA1700 D4 高性价比套条；参考价未采集。' },
+    { id: 'ddr4-3600-32x2-corsair-lpx', brand: '海盗船 Corsair', model: 'Vengeance LPX DDR4-3600 CL18 (32GB×2)',
+      type: 'DDR4', speed: 3600, capacityPerStick: 32, sticks: 2, rgb: false, wattsPerStick: 3.0,
+      price: 0, confidence: 'estimate', source: 'tpuGpuDb',
+      note: '64GB DDR4 矮马甲套条；参考价未采集。' }
+  ]);
 
   /* ========================================================== 存储 ======== */
   var STORAGE = [
@@ -6277,6 +6557,52 @@ html[data-theme="light"] {
       note: '2048GB的2.5英寸SKC600版本；厂家最大写入3.2W；参考价未采集。' }
   ]);
 
+  /* 2026-12-19：补齐主流 PCIe 4.0/5.0 NVMe SSD 及 NAS 充氦/CMR 机械硬盘。 */
+  STORAGE = STORAGE.concat([
+    { id: 'ssd-990evoplus-1t', kind: 'NVMe', model: '三星 Samsung 990 EVO Plus 1TB (PCIe 4.0 x4)',
+      watts: 4.3, spinUp: 0, capacity: '1TB', price: 0, confidence: 'official', source: 'samsung990EvoPlus',
+      note: '支持 PCIe 4.0 x4 / 5.0 x2，官方平均读功耗 4.3W；参考价未采集。' },
+    { id: 'ssd-990evoplus-2t', kind: 'NVMe', model: '三星 Samsung 990 EVO Plus 2TB (PCIe 4.0 x4)',
+      watts: 4.6, spinUp: 0, capacity: '2TB', price: 0, confidence: 'official', source: 'samsung990EvoPlus',
+      note: '支持 PCIe 4.0 x4 / 5.0 x2，官方平均读功耗 4.6W；参考价未采集。' },
+    { id: 'ssd-990evoplus-4t', kind: 'NVMe', model: '三星 Samsung 990 EVO Plus 4TB (PCIe 4.0 x4)',
+      watts: 5.5, spinUp: 0, capacity: '4TB', price: 0, confidence: 'official', source: 'samsung990EvoPlus',
+      note: '支持 PCIe 4.0 x4 / 5.0 x2，官方平均读功耗 5.5W；参考价未采集。' },
+    { id: 'ssd-sn850x-4t', kind: 'NVMe', model: '西数 WD_BLACK SN850X 4TB (PCIe 4.0 x4)',
+      watts: 8.5, spinUp: 0, capacity: '4TB', price: 0, confidence: 'estimate', source: 'wdSn850x',
+      note: '4TB 双面高负载峰值功耗按 8.5W 规划；参考价未采集。' },
+    { id: 'ssd-sn770-1t', kind: 'NVMe', model: '西数 WD_BLACK SN770 1TB (PCIe 4.0 x4)',
+      watts: 5.9, spinUp: 0, capacity: '1TB', price: 0, confidence: 'official', source: 'wdSn770',
+      note: '无缓高性价比游戏盘，峰值活动功耗 5.9W；参考价未采集。' },
+    { id: 'ssd-sn770-2t', kind: 'NVMe', model: '西数 WD_BLACK SN770 2TB (PCIe 4.0 x4)',
+      watts: 5.9, spinUp: 0, capacity: '2TB', price: 0, confidence: 'official', source: 'wdSn770',
+      note: '无缓高性价比游戏盘，峰值活动功耗 5.9W；参考价未采集。' },
+    { id: 'ssd-tipro9000-1t', kind: 'NVMe', model: '致态 Zhitai TiPro9000 1TB (PCIe 5.0 x4)',
+      watts: 6.5, spinUp: 0, capacity: '1TB', price: 0, confidence: 'estimate', source: 'zhitaiTiPro9000',
+      note: 'SM2508 6nm 低功耗 Gen5 主控，按满载 6.5W 规划；参考价未采集。' },
+    { id: 'ssd-tipro9000-4t', kind: 'NVMe', model: '致态 Zhitai TiPro9000 4TB (PCIe 5.0 x4)',
+      watts: 7.5, spinUp: 0, capacity: '4TB', price: 0, confidence: 'estimate', source: 'zhitaiTiPro9000',
+      note: 'SM2508 6nm Gen5 主控，4TB 高负载按 7.5W 规划；参考价未采集。' },
+    { id: 'ssd-tiplus7100-1t', kind: 'NVMe', model: '致态 Zhitai TiPlus7100 1TB (PCIe 4.0 x4)',
+      watts: 5.5, spinUp: 0, capacity: '1TB', price: 0, confidence: 'estimate', source: 'zhitaiTiPlus7100',
+      note: '无缓 HMB 方案，满载上限按 5.5W 规划；参考价未采集。' },
+    { id: 'ssd-exceria-g3-1t', kind: 'NVMe', model: '铠侠 KIOXIA Exceria Plus G3 1TB (PCIe 4.0 x4)',
+      watts: 4.9, spinUp: 0, capacity: '1TB', price: 0, confidence: 'official', source: 'kioxiaG3',
+      note: '官方典型活动功耗 4.9W；参考价未采集。' },
+    { id: 'ssd-t705-4t', kind: 'NVMe', model: '英睿达 Crucial T705 4TB (PCIe 5.0 x4)',
+      watts: 11.5, spinUp: 0, capacity: '4TB', price: 0, confidence: 'estimate', source: 'crucialT705',
+      note: '高发热 Gen5 旗舰盘，4TB 持续读写按 11.5W 规划，需配主板散热片；参考价未采集。' },
+    { id: 'ssd-p3plus-2t', kind: 'NVMe', model: '英睿达 Crucial P3 Plus 2TB (PCIe 4.0 x4)',
+      watts: 4.5, spinUp: 0, capacity: '2TB', price: 0, confidence: 'estimate', source: 'crucialP3Plus',
+      note: '入门 QLC 盘，典型活动功耗 3–5W，按 4.5W 计；参考价未采集。' },
+    { id: 'hdd-ironwolf-pro-16t', kind: 'HDD', model: '希捷 酷狼 Pro IronWolf Pro 16TB (7200rpm NAS)',
+      watts: 7.8, spinUp: 24, capacity: '16TB', price: 0, confidence: 'official', source: 'seagateIronwolfPro',
+      note: '7200rpm 充氦盘，典型读写 7.8W，冷启动 12V 峰值按 24W 计；参考价未采集。' },
+    { id: 'hdd-wd-redplus-8t', kind: 'HDD', model: '西数 红盘 Plus WD80EFPX 8TB (5640rpm NAS)',
+      watts: 5.5, spinUp: 21, capacity: '8TB', price: 0, confidence: 'official', source: 'wdRedPlus',
+      note: 'CMR 垂直盘，典型读写 5.2–5.7W，冷启动峰值按 21W 计；参考价未采集。' }
+  ]);
+
   /* ========================================================== 散热器 ==== */
   var COOLERS = [
     { id: 'aio-frozen-warframe-360', kind: 'AIO', model: '利民 Frozen Warframe 360 ARGB',
@@ -6357,6 +6683,70 @@ html[data-theme="light"] {
       note: '135mm高迷你双塔，但只带一只TL-D12B；按12V×0.20A折算2.4W预算，非普通PA120双风扇；风冷限高未自动校验；参考价未采集。' }
   ]);
 
+  /* 2026-12-19：补齐主流一体式水冷、旗舰双塔与 ITX 下压风冷；仅计水泵/风扇/冷头扇电功耗，非解热能力。 */
+  COOLERS = COOLERS.concat([
+    { id: 'aio-arctic-lf3-360', kind: 'AIO', model: 'ARCTIC Liquid Freezer III 360（无光版）',
+      pumpWatts: 4.8, fanCount: 3, wattPerFan: 1.2, radiator: 360, sockets: ['LGA1851', 'LGA1700', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'arcticLf3_360',
+      note: '不支持 LGA1200；pumpWatts 含水泵 4.2W 与冷头 60mm VRM 风扇 0.6W，冷排总厚 63mm 需核对机箱净空；参考价未采集。' },
+    { id: 'aio-arctic-lf3-240', kind: 'AIO', model: 'ARCTIC Liquid Freezer III 240（无光版）',
+      pumpWatts: 4.8, fanCount: 2, wattPerFan: 1.2, radiator: 240, sockets: ['LGA1851', 'LGA1700', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'arcticLf3_240',
+      note: '不支持 LGA1200；pumpWatts 含水泵 4.2W 与冷头 60mm VRM 风扇 0.6W，冷排总厚 63mm；参考价未采集。' },
+    { id: 'aio-arctic-lf3-280', kind: 'AIO', model: 'ARCTIC Liquid Freezer III 280（无光版）',
+      pumpWatts: 4.8, fanCount: 2, wattPerFan: 1.44, radiator: 280, sockets: ['LGA1851', 'LGA1700', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'arcticLf3_280',
+      note: '不支持 LGA1200；双 P14 PWM（各 1.44W），冷排总厚 63mm 需核对机箱顶置净空；参考价未采集。' },
+    { id: 'aio-arctic-lf3-420', kind: 'AIO', model: 'ARCTIC Liquid Freezer III 420（无光版）',
+      pumpWatts: 4.8, fanCount: 3, wattPerFan: 1.44, radiator: 420, sockets: ['LGA1851', 'LGA1700', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'arcticLf3_420',
+      note: '不支持 LGA1200；三 P14 PWM（各 1.44W），420mm 63mm 厚排仅限大中塔/全塔；参考价未采集。' },
+    { id: 'aio-deepcool-ls720-se', kind: 'AIO', model: '九州风神 DeepCool LS720 SE (360mm)',
+      pumpWatts: 4.56, fanCount: 3, wattPerFan: 3.0, radiator: 360, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'deepcoolLS720SE',
+      note: '官方标称水泵 4.56W、每只风扇 3.0W；旧批次核对 LGA1851 扣具；参考价未采集。' },
+    { id: 'aio-deepcool-ls520-se', kind: 'AIO', model: '九州风神 DeepCool LS520 SE (240mm)',
+      pumpWatts: 4.56, fanCount: 2, wattPerFan: 3.0, radiator: 240, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'deepcoolLS520SE',
+      note: '官方标称水泵 4.56W、每只风扇 3.0W；参考价未采集。' },
+    { id: 'aio-deepcool-lt720', kind: 'AIO', model: '九州风神 DeepCool LT720 (360mm)',
+      pumpWatts: 4.56, fanCount: 3, wattPerFan: 2.64, radiator: 360, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'deepcoolLT720',
+      note: '官方标称水泵 4.56W、每只 FK120-2250 风扇 2.64W；参考价未采集。' },
+    { id: 'aio-thermalright-fn360', kind: 'AIO', model: '利民 Thermalright Frozen Notte 360 BLACK ARGB',
+      pumpWatts: 4.0, fanCount: 3, wattPerFan: 2.4, radiator: 360, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'estimate', source: 'thermalrightFN360',
+      note: '水泵电机 1.5W、TL-E12B-S V2 电机 0.16A，含冷头与风扇 ARGB 灯光保守预算；参考价未采集。' },
+    { id: 'air-ps120-evo', kind: 'AIR', model: '利民 Thermalright Phantom Spirit 120 EVO', highEndAir: true,
+      pumpWatts: 0, fanCount: 2, wattPerFan: 2.4, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'estimate', source: 'thermalrightPS120EVO',
+      note: '七热管旗舰双塔（157mm 高），双 TL-K12 电机 0.16A 含灯环按 2.4W 保守预算；参考价未采集。' },
+    { id: 'air-pa140-black', kind: 'AIR', model: '利民 Thermalright Peerless Assassin 140 BLACK', highEndAir: true,
+      pumpWatts: 0, fanCount: 2, wattPerFan: 2.4, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'estimate', source: 'thermalrightPA140',
+      note: '158mm 高旗舰双塔（140mm + 120mm 混合双扇），每只按 2.4W 保守预算；参考价未采集。' },
+    { id: 'air-axp90-x47-full', kind: 'AIR', model: '利民 Thermalright AXP90-X47 FULL（全铜下压）',
+      pumpWatts: 0, fanCount: 1, wattPerFan: 2.16, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'estimate', source: 'thermalrightAXP90X47',
+      note: '47mm 超薄全铜 ITX 下压风冷，TL-9015R 按 12V×0.18A 折算 2.16W；适合中低功耗 ITX；参考价未采集。' },
+    { id: 'air-nhl12s', kind: 'AIR', model: '猫头鹰 Noctua NH-L12S（70mm 下压）',
+      pumpWatts: 0, fanCount: 1, wattPerFan: 1.56, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'noctuaL12S',
+      note: '70mm 下压风冷，单只 NF-A12x15 PWM 最大输入 1.56W；旧批次核对扣具；参考价未采集。' },
+    { id: 'air-nhl9a-am5', kind: 'AIR', model: '猫头鹰 Noctua NH-L9a-AM5（37mm 超薄下压）',
+      pumpWatts: 0, fanCount: 1, wattPerFan: 2.52, radiator: 0, sockets: ['AM5'],
+      price: 0, confidence: 'official', source: 'noctuaL9aAM5',
+      note: '仅 AM5 扣具专用 37mm 下压风冷，单只 NF-A9x14 HS-PWM 最大输入 2.52W；参考价未采集。' },
+    { id: 'air-bequiet-drp5', kind: 'AIR', model: 'be quiet! Dark Rock Pro 5', highEndAir: true,
+      pumpWatts: 0, fanCount: 2, wattPerFan: 2.88, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'bequietDRP5',
+      note: '旗舰双塔（168mm 高），120mm (2.40W) + 135mm (3.36W) 合计 5.76W，均值 2.88W；参考价未采集。' },
+    { id: 'air-arctic-freezer36', kind: 'AIR', model: 'ARCTIC Freezer 36 Black',
+      pumpWatts: 0, fanCount: 2, wattPerFan: 1.2, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'AM5', 'AM4'],
+      price: 0, confidence: 'official', source: 'arcticFreezer36',
+      note: '不支持 LGA1200；双 P12 PWM PST，每只 12V×0.10A=1.2W；参考价未采集。' }
+  ]);
+
   /* ========================================================== 风扇 ====== */
   var FANS = [
     { id: 'fan-tlc12prov2', model: '利民 TL-C12 Pro V2', size: 120, watts: 1.8, argb: false,
@@ -6402,6 +6792,34 @@ html[data-theme="light"] {
       price: 0, confidence: 'official', source: 'noctuaA8', note: '12V版最大输入0.96W，非5V/FLX/ULN；参考价未采集。' },
     { id: 'fan-nfa9-pwm', model: '猫头鹰 Noctua NF-A9 PWM (92mm)', size: 92, watts: 1.2, argb: false,
       price: 0, confidence: 'official', source: 'noctuaA9', note: '12V版最大输入1.2W，非5V/FLX版；参考价未采集。' }
+  ]);
+
+  /* 2026-12-19：补齐主流厚扇、静音扇、高转速冷排扇与积木扇；取官方最大输入功率或电流折算。 */
+  FANS = FANS.concat([
+    { id: 'fan-phanteks-t30', model: '追风者 Phanteks T30-120 (30mm厚扇)', size: 120, watts: 4.32, argb: false,
+      price: 0, confidence: 'official', source: 'phanteksT30', note: '30mm 厚度性能扇，按高级模式最大 12V×0.36A=4.32W 计；参考价未采集。' },
+    { id: 'fan-bequiet-sw4-120', model: 'be quiet! Silent Wings 4 120mm PWM high-speed', size: 120, watts: 2.4, argb: false,
+      price: 0, confidence: 'official', source: 'bequietSW4_120', note: '2500RPM 高速版，最大输入 2.40W；参考价未采集。' },
+    { id: 'fan-bequiet-sw4-pro-120', model: 'be quiet! Silent Wings Pro 4 120mm PWM', size: 120, watts: 3.6, argb: false,
+      price: 0, confidence: 'official', source: 'bequietSW4Pro120', note: '3000RPM 三档调速旗舰版，最大输入 3.60W；参考价未采集。' },
+    { id: 'fan-bequiet-sw4-140', model: 'be quiet! Silent Wings 4 140mm PWM high-speed', size: 140, watts: 4.8, argb: false,
+      price: 0, confidence: 'official', source: 'bequietSW4_140', note: '1900RPM 高速 140mm，最大输入 4.80W；参考价未采集。' },
+    { id: 'fan-arctic-p14-max', model: 'ARCTIC P14 Max (140mm)', size: 140, watts: 4.2, argb: false,
+      price: 0, confidence: 'official', source: 'arcticP14Max', note: '27mm 厚 140mm 高转速扇，12V×0.35A=4.2W；参考价未采集。' },
+    { id: 'fan-arctic-p12-argb', model: 'ARCTIC P12 PWM PST A-RGB', size: 120, watts: 3.32, argb: true,
+      price: 0, confidence: 'official', source: 'arcticP12Argb', note: '电机 12V×0.11A (1.32W) + 5V ARGB 0.40A (2.0W) 合计 3.32W；参考价未采集。' },
+    { id: 'fan-deepcool-fk120', model: '九州风神 DeepCool FK120', size: 120, watts: 1.44, argb: false,
+      price: 0, confidence: 'official', source: 'deepcoolFK120', note: '12V×0.12A=1.44W；参考价未采集。' },
+    { id: 'fan-deepcool-ft12', model: '九州风神 DeepCool FT12', size: 120, watts: 3.6, argb: false,
+      price: 0, confidence: 'official', source: 'deepcoolFT12', note: '12V×0.30A=3.60W；参考价未采集。' },
+    { id: 'fan-thermalright-tlb12', model: '利民 Thermalright TL-B12', size: 120, watts: 1.92, argb: false,
+      price: 0, confidence: 'estimate', source: 'thermalrightTLB12', note: '标准版 2150RPM（非 Extreme），按 12V×0.16A 折算 1.92W；参考价未采集。' },
+    { id: 'fan-thermalright-tlc12b-v2', model: '利民 Thermalright TL-C12B V2', size: 120, watts: 1.44, argb: false,
+      price: 0, confidence: 'estimate', source: 'thermalrightTLC12BV2', note: '1500RPM 均衡无灯扇，按 12V×0.12A 折算 1.44W；参考价未采集。' },
+    { id: 'fan-unifan-tl120', model: '联力 Lian Li UNI FAN TL 120', size: 120, watts: 3.6, argb: true,
+      price: 0, confidence: 'estimate', source: 'lianliUniFanTL', note: '28mm 厚无屏积木扇（非 LCD 版），按电机与灯效合计估算 3.6W；参考价未采集。' },
+    { id: 'fan-corsair-rs120', model: '海盗船 Corsair RS120 PWM', size: 120, watts: 4.8, argb: false,
+      price: 0, confidence: 'official', source: 'corsairRS120', note: '菊花链串联无灯版，按官网峰值 0.40A (4.8W) 保守计入；参考价未采集。' }
   ]);
 
   /* ========================================================== 机箱 ====== */
@@ -6460,6 +6878,81 @@ html[data-theme="light"] {
       verticalGpu: false, radiatorSupport: '360（前） / 280（前） / 240（顶） / 120', argbWatts: 0,
       price: 0, confidence: 'official', source: 'fractalMeshify2C',
       note: '非Lite/RGB；341mm为前风扇口径，移除前扇可至360mm；前置冷排须另核限长，顶置240冷排受主板/内存高度影响；原装风扇另录，参考价未采集。' }
+  ]);
+
+  /* 2026-12-19：补齐主流风道中塔、紧凑 M-ATX、海景房与 ITX 机箱。
+     注意 radiatorSupport 仅填写冷排尺寸三位数字，避免引擎 regex 误解析其它毫米数值。 */
+  CASES = CASES.concat([
+    { id: 'case-lianli-lancool216', brand: '联力 Lian Li', model: 'LANCOOL 216（无RGB原版）',
+      moboSupport: ['E-ATX', 'ATX', 'M-ATX', 'ITX'], gpuMaxLen: 392, psuFormFactor: ['ATX'],
+      verticalGpu: true, radiatorSupport: '360（顶或前） / 280（顶或前） / 240（底）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'lianliLancool216',
+      note: 'E-ATX 宽度≤280mm；原装前双160mm与后140mm风扇另录，参考价未采集。' },
+    { id: 'case-lianli-lancool207', brand: '联力 Lian Li', model: 'LANCOOL 207',
+      moboSupport: ['ATX', 'M-ATX', 'ITX'], gpuMaxLen: 375, psuFormFactor: ['ATX'],
+      verticalGpu: false, radiatorSupport: '360（顶） / 280（顶） / 240（顶）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'lianliLancool207',
+      note: '电源前置底部布局，官方建议 ATX 电源长度≤160mm；原装风扇另录，参考价未采集。' },
+    { id: 'case-lianli-a3-matx', brand: '联力 Lian Li', model: 'DAN Cases A3-mATX',
+      moboSupport: ['M-ATX', 'ITX'], gpuMaxLen: 415, psuFormFactor: ['ATX', 'SFX', 'SFX-L'],
+      verticalGpu: false, radiatorSupport: '360（顶或侧） / 280（侧） / 240（底）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'lianliA3Matx',
+      note: '紧凑 M-ATX 网孔箱；415mm 为最高限长，使用长 ATX 电源时需按电源挂位核对显卡净空；参考价未采集。' },
+    { id: 'case-asus-ap201', brand: '华硕 ASUS', model: 'Prime AP201（冰立方）',
+      moboSupport: ['M-ATX', 'ITX'], gpuMaxLen: 338, psuFormFactor: ['ATX'],
+      verticalGpu: false, radiatorSupport: '360（顶） / 280（顶） / 240（顶） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'asusAp201',
+      note: '紧凑 M-ATX 全网孔箱，电源长度支持 140–180mm；原装风扇另录，参考价未采集。' },
+    { id: 'case-jonsbo-z20', brand: '乔思伯 JONSBO', model: 'Z20',
+      moboSupport: ['M-ATX', 'ITX'], gpuMaxLen: 363, psuFormFactor: ['ATX', 'SFX', 'SFX-L'],
+      verticalGpu: false, radiatorSupport: '240（顶） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'jonsboZ20',
+      note: '20L 提手 M-ATX 紧凑箱；363mm 限长受电源长度与装位影响，配长显卡建议 ATX≤140mm 或 SFX 电源；参考价未采集。' },
+    { id: 'case-jonsbo-d31-mesh', brand: '乔思伯 JONSBO', model: 'D31 MESH（无副屏版）',
+      moboSupport: ['M-ATX', 'ITX'], gpuMaxLen: 400, psuFormFactor: ['ATX', 'SFX'],
+      verticalGpu: false, radiatorSupport: '360（顶或底） / 280（顶） / 240（顶或底） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'jonsboD31Mesh',
+      note: '显卡限长 330–400mm 取决于电源挂档高度；选配副屏款请额外预留 USB 供电；参考价未采集。' },
+    { id: 'case-fractal-terra', brand: '分形工艺 Fractal', model: 'Terra (ITX)',
+      moboSupport: ['ITX'], gpuMaxLen: 322, psuFormFactor: ['SFX', 'SFX-L'],
+      verticalGpu: true, radiatorSupport: '120（侧置仅限极短卡，常规建议风冷）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'fractalTerra',
+      note: '仅 ITX + SFX/SFX-L（限长130mm）；可调中脊需在风冷限高与显卡厚度间权衡，常规以风冷为主；参考价未采集。' },
+    { id: 'case-fractal-torrent', brand: '分形工艺 Fractal', model: 'Torrent（无RGB原版）',
+      moboSupport: ['E-ATX', 'ATX', 'M-ATX', 'ITX'], gpuMaxLen: 423, psuFormFactor: ['ATX'],
+      verticalGpu: false, radiatorSupport: '420（前或底） / 360（前或底） / 140（后） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'fractalTorrent',
+      note: '电源上置强风道大箱，423mm 为装有前 180mm 风扇口径（拆扇 461mm）；原装 5 只风扇另录，参考价未采集。' },
+    { id: 'case-nzxt-h5-flow-2024', brand: '恩杰 NZXT', model: 'H5 Flow (2024)',
+      moboSupport: ['E-ATX', 'ATX', 'M-ATX', 'ITX'], gpuMaxLen: 410, psuFormFactor: ['ATX'],
+      verticalGpu: false, radiatorSupport: '360（前） / 280（前或顶） / 240（顶） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'nzxtH5Flow2024',
+      note: '2024 改款，E-ATX 宽度≤277mm；前置装冷排会扣减显卡限长；原装风扇另录，参考价未采集。' },
+    { id: 'case-nzxt-h6-flow', brand: '恩杰 NZXT', model: 'H6 Flow（无RGB原版）',
+      moboSupport: ['ATX', 'M-ATX', 'ITX'], gpuMaxLen: 365, psuFormFactor: ['ATX'],
+      verticalGpu: false, radiatorSupport: '360（顶） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'nzxtH6Flow',
+      note: '双舱斜切海景房，仅顶置支持 360 冷排；原装 3 只 120mm 风扇另录，参考价未采集。' },
+    { id: 'case-nzxt-h9-flow', brand: '恩杰 NZXT', model: 'H9 Flow',
+      moboSupport: ['E-ATX', 'ATX', 'M-ATX', 'ITX'], gpuMaxLen: 459, psuFormFactor: ['ATX'],
+      verticalGpu: false, radiatorSupport: '420（顶或侧） / 360（顶/侧/底） / 280（顶或底） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'nzxtH9Flow',
+      note: '双舱海景房，侧置厚排时显卡限长降至 410mm；原装风扇另录，参考价未采集。' },
+    { id: 'case-corsair-4000d-airflow', brand: '海盗船 Corsair', model: '4000D AIRFLOW',
+      moboSupport: ['ATX', 'M-ATX', 'ITX'], gpuMaxLen: 360, psuFormFactor: ['ATX'],
+      verticalGpu: true, radiatorSupport: '360（前） / 280（前或顶） / 240（顶） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'corsair4000DAirflow',
+      note: '经典中塔风道箱，前置 360 冷排会占用显卡限长，顶置 280 需核对矮马甲内存；原装风扇另录，参考价未采集。' },
+    { id: 'case-corsair-5000d-airflow', brand: '海盗船 Corsair', model: '5000D AIRFLOW',
+      moboSupport: ['E-ATX', 'ATX', 'M-ATX', 'ITX'], gpuMaxLen: 420, psuFormFactor: ['ATX'],
+      verticalGpu: true, radiatorSupport: '360（前/顶/侧） / 280（前或顶） / 240（侧） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'corsair5000DAirflow',
+      note: '大中塔风道箱，E-ATX 宽度≤277mm，前/侧 360 冷排不能同时满装；原装风扇另录，参考价未采集。' },
+    { id: 'case-antec-flux', brand: '安钛克 Antec', model: 'FLUX',
+      moboSupport: ['E-ATX', 'ATX', 'M-ATX', 'ITX'], gpuMaxLen: 408, psuFormFactor: ['ATX'],
+      verticalGpu: false, radiatorSupport: '420（前） / 360（前或顶） / 280（前或顶） / 140（后） / 120（后）', argbWatts: 0,
+      price: 0, confidence: 'official', source: 'antecFlux',
+      note: '胡桃木边框风道中塔，支持背插主板，前置 420 冷排厚度受限于风扇装位；原装 5 只风扇另录，参考价未采集。' }
   ]);
 
   /* ========================================================== 电源 ======
@@ -6859,8 +7352,8 @@ html[data-theme="light"] {
   root.HWDB = {
     meta: {
       toolVersion: '3.1.5',
-      version: '2026.11.1',
-      updated: '2026-11-14',
+      version: '2026.12.1',
+      updated: '2026-12-19',
       psuCheckedAt: root.HWDB_PSU_AUDIT.checkedAt,
       title: '台式机功耗与电源选型数据库',
       counts: {

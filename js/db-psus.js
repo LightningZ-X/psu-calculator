@@ -1,4 +1,4 @@
-/* PSU specification audit: initial 2026-10-04; additions 2026-11-14.
+/* PSU specification audit: initial 2026-10-04; additions 2026-11-14, 2026-12-19.
  * Counts refer to supplied device-side connectors, not sockets on the PSU.
  * Prices are budget estimates, never live retailer quotes. Unknown cable ratings
  * remain null; an ATX version does not imply a 600 W cable or a 16-pin cable.
@@ -175,8 +175,72 @@
     1, 3, 2, 5, 600, 2, 0, 'https://www.asus.com/motherboards-components/power-supply-units/prime/prime-850g/techspec/', 'PRIME-850G / 当前ATX 3.1规格页',
     { connector16Type: '12V-2x6', rail12vWatts: 846, additionalSources: ['https://www.asus.com/motherboards-components/power-supply-units/prime/prime-850g/'], note: 'CPU双接头为同一线束；850G产品介绍页明确随附16-pin线支持600W，不外推到750G。' });
 
+  var decCheckedAt = '2026-12-19';
+  function addDec() {
+    add.apply(null, arguments);
+    var p = rows[rows.length - 1];
+    p.checkedAt = decCheckedAt;
+    p.note = (p.note ? p.note + ' ' : '') + '本轮未采集参考价，价格未知。';
+  }
+  // 6 款旧待核 ID 补录转正
+  addDec('seasonic-vertex-gx1200', ss, 'VERTEX GX', 'VERTEX GX-1200（ATX 3.1/3.0）', 1200, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, 18, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX GX-1200，保留原ID',
+    { connector16Type: '12V-2x6', rail12vWatts: 1200, note: '旧待核ID补齐官方规格；现售批次为ATX 3.1 / 12V-2x6，早期批次为ATX 3.0，购买时核对包装。' });
+  addDec('asus-tuf-1000g', '华硕 ASUS', 'TUF GAMING', 'TUF GAMING 1000W Gold', 1000, '金牌', 'ATX 3.0', '全模组',
+    1, 4, 2, 5, 600, null, 0, 'https://www.asus.com/power-supply-units/tuf-gaming/', 'TUF-GAMING-1000G，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；支持600W 16-pin供电，部分新批次升级ATX 3.1。' });
+  addDec('asus-tuf-1200g', '华硕 ASUS', 'TUF GAMING', 'TUF GAMING 1200W Gold', 1200, '金牌', 'ATX 3.0', '全模组',
+    2, 3, 2, 5, [600, 600], null, 0, 'https://www.asus.com/power-supply-units/tuf-gaming/', 'TUF-GAMING-1200G，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；官网规格配备双16-pin线缆（2×600W）。' });
+  addDec('asus-rog-strix-1000', '华硕 ASUS', 'ROG STRIX', 'ROG STRIX 1000W Gold Aura Edition', 1000, '金牌', 'ATX 3.0', '全模组',
+    1, 4, 2, 5, 600, null, 0, 'https://rog.asus.com/power-supply-units/rog-strix/', 'ROG-STRIX-1000G-AURA-GAMING，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；PCIe 8pin总数含随附16-pin转双8pin线，不代表可与16-pin同时满用。' });
+  addDec('deepcool-px1200g', dc, 'PX-G', 'PX1200G', 1200, '金牌', 'ATX 3.0', '全模组',
+    1, 3, 2, 8, 600, 3, 0, 'https://www.deepcool.com/products/PowerSupplyUnits/power-supply-units/PX1200G-ATX3.0-1200W-Power-Supply/2023/17111.shtml', 'R-PXC00G-FC0B，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；新批次陆续升级ATX 3.1 / 12V-2x6，按包装核对。' });
+  addDec('fsp-hydro-ptm-x-1000', '全汉 FSP', 'HYDRO PTM X PRO', 'HYDRO PTM X PRO 1000W（ATX 3.0）', 1000, '铂金', 'ATX 3.0', '全模组',
+    1, 3, 2, 8, 600, null, 0, 'https://www.fsplifestyle.com/en/product/HYDROPTMXPRO1000W_GEN5.html', 'HPT3-1000M, Gen5，保留原ID',
+    { connector16Type: '12VHPWR', note: '旧待核ID补齐官方规格；130mm短机身，PCIe 6+2按保守3头计（部分批次含4头）。' });
+  // 12 款全新热门电源
+  addDec('corsair-rm750x-2024', corsair, 'RMx 2024', 'RM750x（2024 / ATX 3.1）', 750, '金牌', 'ATX 3.1', '全模组',
+    1, 2, 2, 8, 600, 2, 0, 'https://www.corsair.com/us/en/p/psu/cp-9020270-na/rm750x-fully-modular-power-supply', '2024 / CP-9020270',
+    { efficiency: 'Cybenetics 金牌', connector16Type: '12V-2x6', rail12vWatts: 750, note: '2024改款自带原生12V-2x6(600W)与手动风扇旋钮，勿与2021旧款混用。' });
+  addDec('corsair-rm850x-2024', corsair, 'RMx 2024', 'RM850x（2024 / ATX 3.1）', 850, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, 8, 600, 3, 0, 'https://www.corsair.com/c/psu-rmx-series', '2024 / CP-9020271',
+    { efficiency: 'Cybenetics 金牌', connector16Type: '12V-2x6', rail12vWatts: 849.6, note: '2024改款自带原生12V-2x6(600W)与3根独立PCIe线，勿与2021旧款混用。' });
+  addDec('corsair-rm1000x-2024', corsair, 'RMx 2024', 'RM1000x（2024 / ATX 3.1）', 1000, '金牌', 'ATX 3.1', '全模组',
+    1, 4, 2, 12, 600, 4, 0, 'https://www.corsair.com/c/psu-rmx-series', '2024 / CP-9020272',
+    { efficiency: 'Cybenetics 金牌', connector16Type: '12V-2x6', rail12vWatts: 1000, note: '2024改款自带原生12V-2x6(600W)与4根独立PCIe线，勿与2021旧款混用。' });
+  addDec('seasonic-vertex-gx850', ss, 'VERTEX GX', 'VERTEX GX-850（ATX 3.1）', 850, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, null, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX GX-850 / ATX 3.1',
+    { connector16Type: '12V-2x6', rail12vWatts: 840, note: 'SATA随附总数未单独核实拆表，暂留未知；标配600W 12V-2x6线缆。' });
+  addDec('seasonic-vertex-gx1000', ss, 'VERTEX GX', 'VERTEX GX-1000（ATX 3.1）', 1000, '金牌', 'ATX 3.1', '全模组',
+    1, 3, 2, 18, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX GX-1000 / ATX 3.1',
+    { connector16Type: '12V-2x6', rail12vWatts: 996, note: '现售批次为ATX 3.1 / 12V-2x6，18个SATA含2个SATA 3.3接口。' });
+  addDec('seasonic-vertex-px1200', ss, 'VERTEX PX', 'VERTEX PX-1200（ATX 3.1）', 1200, '铂金', 'ATX 3.1', '全模组',
+    1, 3, 2, 18, 600, 3, 0, 'https://seasonic.com/vertex-series/', 'VERTEX PX-1200 / ATX 3.1',
+    { connector16Type: '12V-2x6', rail12vWatts: 1200, note: '80 PLUS 铂金，现售批次为ATX 3.1 / 12V-2x6。' });
+  addDec('asus-rog-loki-850p', '华硕 ASUS', 'ROG LOKI', 'ROG LOKI 850W Platinum (SFX-L)', 850, '铂金', 'ATX 3.0', '全模组',
+    1, 3, 2, 6, 600, null, 0, 'https://rog.asus.com/power-supply-units/rog-loki/', 'ROG-LOKI-850P-SFX-L-GAMING',
+    { formFactor: 'SFX-L', connector16Type: '12VHPWR', note: 'SFX-L规格（长125mm），装入纯SFX小机箱前请核对电源限长；随附600W 16-pin线缆。' });
+  addDec('asus-rog-loki-1000p', '华硕 ASUS', 'ROG LOKI', 'ROG LOKI 1000W Platinum (SFX-L)', 1000, '铂金', 'ATX 3.0', '全模组',
+    1, 3, 2, 6, 600, null, 0, 'https://rog.asus.com/power-supply-units/rog-loki/', 'ROG-LOKI-1000P-SFX-L-GAMING',
+    { formFactor: 'SFX-L', connector16Type: '12VHPWR', note: 'SFX-L规格（长125mm），装入纯SFX小机箱前请核对电源限长；随附600W 16-pin线缆。' });
+  addDec('bequiet-sp12-850', '德商德静界 be quiet!', 'Straight Power 12', 'Straight Power 12 850W', 850, '铂金', 'ATX 3.0', '全模组',
+    1, 4, 2, 9, 600, 2, 0, 'https://www.bequiet.com/en/powersupply/4106', 'BN337 / ATX 3.0',
+    { connector16Type: '12VHPWR', rail12vWatts: 849.6, note: '160mm机身，单12VHPWR(600W)；SATA数量按标准包装计。' });
+  addDec('bequiet-sp12-1000', '德商德静界 be quiet!', 'Straight Power 12', 'Straight Power 12 1000W', 1000, '铂金', 'ATX 3.0', '全模组',
+    1, 4, 2, 11, 600, 2, 0, 'https://www.bequiet.com/en/powersupply/4106', 'BN338 / ATX 3.0',
+    { connector16Type: '12VHPWR', rail12vWatts: 999.6, note: '160mm机身，单12VHPWR(600W)；SATA数量按标准包装计。' });
+  addDec('bequiet-sp12-1200', '德商德静界 be quiet!', 'Straight Power 12', 'Straight Power 12 1200W', 1200, '铂金', 'ATX 3.0', '全模组',
+    2, 4, 2, 11, [600, 600], 2, 0, 'https://www.bequiet.com/en/powersupply/4106', 'BN339 / ATX 3.0',
+    { connector16Type: '12VHPWR', rail12vWatts: 1200, note: '180mm机身，原生双12VHPWR(2×600W)，适合双16-pin旗舰卡。' });
+  addDec('fsp-hydro-ti-pro-1000', '全汉 FSP', 'Hydro Ti PRO', 'Hydro Ti PRO 1000W（钛金）', 1000, '钛金', 'ATX 3.0', '全模组',
+    1, 5, 2, 8, 600, null, 0, 'https://www.fsplifestyle.com/en/product/HydroTiPRO1000W.html', 'HTI-1000M, Gen5',
+    { connector16Type: '12VHPWR', note: '80 PLUS 钛金，150mm短机身；后续批次升级ATX 3.1 / 12V-2x6，按包装核对。' });
+
   root.HWDB_PSU_AUDIT = {
-    checkedAt: latestCheckedAt,
+    checkedAt: decCheckedAt,
     apply: function (legacy, sources) {
       var audited = {};
       rows.forEach(function (p) {
