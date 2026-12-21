@@ -594,6 +594,7 @@
         { label: '主板 / 机箱板型', checked: !!(mobo && pcCase) },
         { label: '显卡 / 机箱尺寸', checked: !!(aib && pcCase && !aib.generated && aib.confidence !== 'estimate') },
         { label: '散热器 / CPU', checked: !!(cooler && cpu) },
+        { label: '风冷 / 机箱限高', checked: hasAirCoolerClearance(cooler, pcCase) },
         { label: '存储 / 主板插槽', checked: !!(storageList.length && mobo) },
         { label: '电源 / 显卡接口', checked: !!(userPsu && userPsu.verified && (aib || gpu) && verificationComplete) },
         { label: '电源 / 机箱规格', checked: !!(userPsu && userPsu.verified && pcCase) }
@@ -755,6 +756,11 @@
   }
 
   /* ========================================================== 兼容性校验 = */
+  function hasAirCoolerClearance(cooler, pcCase) {
+    return !!(cooler && cooler.kind === 'AIR' && Number.isFinite(cooler.heightMm) && cooler.heightMm > 0 &&
+      pcCase && Number.isFinite(pcCase.coolerClearanceMaxMm) && pcCase.coolerClearanceMaxMm > 0);
+  }
+
   function checkCompatibility(cfg, ctx) {
     var out = [];
     var cpu = ctx.cpu, mobo = ctx.mobo, gpu = ctx.gpu, aib = ctx.aib;
@@ -941,6 +947,28 @@
         detail: cooler.model + ' 支持 ' + cooler.sockets.join(' / ') + '，CPU 为 ' + cpu.socket + '。',
         fix: '请更换扣具或选择支持 ' + cpu.socket + ' 的散热器。'
       });
+    }
+    /* ---- 风冷高度 ↔ 机箱限高 ---- */
+    if (hasAirCoolerClearance(cooler, pcCase)) {
+      var clearanceMax = pcCase.coolerClearanceMaxMm;
+      var clearanceMin = pcCase.coolerClearanceMinMm;
+      if (cooler.heightMm > clearanceMax) {
+        out.push({
+          level: 'error', code: 'CASE_COOLER_HEIGHT',
+          title: '散热器超出机箱限高',
+          detail: cooler.model + ' 高 ' + cooler.heightMm + ' mm，' + pcCase.model +
+                  ' 在最宽松条件下也仅支持 ' + clearanceMax + ' mm。',
+          fix: '请选择更矮的散热器或更换机箱；可调机箱还需核对实际安装档位。'
+        });
+      } else if (Number.isFinite(clearanceMin) && clearanceMin > 0 && cooler.heightMm > clearanceMin) {
+        out.push({
+          level: 'warn', code: 'CASE_COOLER_CLEARANCE_CONDITIONAL',
+          title: '散热器限高取决于机箱档位',
+          detail: cooler.model + ' 高 ' + cooler.heightMm + ' mm，' + pcCase.model +
+                  ' 的风冷限高随档位在 ' + clearanceMin + '–' + clearanceMax + ' mm 之间变化。',
+          fix: '请对照机箱官方限高表，确认中脊档位及显卡厚度；未核实前不能确认装得下。'
+        });
+      }
     }
     if (cooler && pcCase && cooler.radiator > 0) {
       var support = pcCase.radiatorSupport || '';

@@ -108,6 +108,27 @@ const itxPsu = engine.calculate(Object.assign({}, highEnd, {
 }));
 ok(codes(itxPsu).includes('PSU_FORMFACTOR'), 'ITX 机箱 + ATX 电源 -> 电源规格不匹配');
 
+const terra = { mode: 'full', cpuId: 'r7-7700', gpuId: '__igpu__', moboId: 'asus-b850i-strix',
+  caseId: 'case-fractal-terra', coolerId: 'air-ps120-evo' };
+const terraTall = engine.calculate(terra);
+const heightError = terraTall.issues.find(i => i.code === 'CASE_COOLER_HEIGHT');
+ok(heightError && heightError.level === 'error' && heightError.detail.includes('157 mm') && heightError.detail.includes('77 mm'),
+   'Terra + Phantom Spirit 120 EVO -> 报 157 mm 超过 77 mm');
+const terraAdjust = engine.calculate({ ...terra, coolerId: 'air-nhl12s' });
+ok(!codes(terraAdjust).includes('CASE_COOLER_HEIGHT') &&
+    terraAdjust.issues.some(i => i.code === 'CASE_COOLER_CLEARANCE_CONDITIONAL' && i.level === 'warn'),
+   'Terra + 70 mm NH-L12S -> 提醒核对中脊档位，不误报一定装不下');
+const terraLow = engine.calculate({ ...terra, coolerId: 'air-axp90-x47-full' });
+ok(!codes(terraLow).some(code => code.startsWith('CASE_COOLER_')),
+   'Terra + 47 mm AXP90-X47 FULL -> 不报限高冲突');
+const unprofiledCase = engine.calculate({ ...terra, caseId: 'case-fractal-north' });
+ok(!codes(unprofiledCase).some(code => code.startsWith('CASE_COOLER_')) &&
+    unprofiledCase.coverage.some(c => c.label === '风冷 / 机箱限高' && !c.checked),
+   '未收录限高的机箱 -> 明确尚未检查');
+const terraAio = engine.calculate({ ...terra, coolerId: 'aio-deepcool-ls520-se' });
+ok(!codes(terraAio).some(code => code.startsWith('CASE_COOLER_')) && codes(terraAio).includes('RADIATOR_FIT'),
+   '水冷继续走冷排尺寸检查，不走风冷限高');
+
 const noM2 = engine.calculate(Object.assign({}, highEnd, {
   storage: [{ id: 'ssd-9100pro-2t', qty: 4 }], moboId: 'gigabyte-b860m-elite', gpuId: '', gpuAibId: ''
 }));

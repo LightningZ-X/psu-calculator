@@ -5335,6 +5335,7 @@ html[data-theme="light"] {
     asusAp201: { label: 'ASUS Prime AP201 官方规格页', url: 'https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/' },
     jonsboZ20: { label: 'JONSBO 乔思伯 Z20 官方产品页', url: 'https://www.jonsbo.com/products/Z20Black.html' },
     jonsboD31Mesh: { label: 'JONSBO 乔思伯 D31 MESH 官方产品页（无副屏版）', url: 'https://www.jonsbo.com/products/D31MESHBlack.html' },
+    fractalTerraClearance: { label: 'Fractal Design Terra 官方散热器限高表', url: 'https://support.fractal-design.com/support/solutions/articles/4000194849' },
     fractalTerra: { label: 'Fractal Design Terra 官方产品页', url: 'https://www.fractal-design.com/products/cases/terra/terra/terra-jade/' },
     fractalTorrent: { label: 'Fractal Design Torrent 官方产品页（无RGB原版）', url: 'https://www.fractal-design.com/products/cases/torrent/torrent/black-tg-dark-tint/' },
     nzxtH5Flow2024: { label: 'NZXT H5 Flow (2024) 官方产品页', url: 'https://nzxt.com/product/h5-flow' },
@@ -6717,7 +6718,7 @@ html[data-theme="light"] {
       pumpWatts: 4.0, fanCount: 3, wattPerFan: 2.4, radiator: 360, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
       price: 0, confidence: 'estimate', source: 'thermalrightFN360',
       note: '水泵电机 1.5W、TL-E12B-S V2 电机 0.16A，含冷头与风扇 ARGB 灯光保守预算；参考价未采集。' },
-    { id: 'air-ps120-evo', kind: 'AIR', model: '利民 Thermalright Phantom Spirit 120 EVO', highEndAir: true,
+    { id: 'air-ps120-evo', kind: 'AIR', model: '利民 Thermalright Phantom Spirit 120 EVO', highEndAir: true, heightMm: 157,
       pumpWatts: 0, fanCount: 2, wattPerFan: 2.4, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
       price: 0, confidence: 'estimate', source: 'thermalrightPS120EVO',
       note: '七热管旗舰双塔（157mm 高），双 TL-K12 电机 0.16A 含灯环按 2.4W 保守预算；参考价未采集。' },
@@ -6725,11 +6726,11 @@ html[data-theme="light"] {
       pumpWatts: 0, fanCount: 2, wattPerFan: 2.4, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
       price: 0, confidence: 'estimate', source: 'thermalrightPA140',
       note: '158mm 高旗舰双塔（140mm + 120mm 混合双扇），每只按 2.4W 保守预算；参考价未采集。' },
-    { id: 'air-axp90-x47-full', kind: 'AIR', model: '利民 Thermalright AXP90-X47 FULL（全铜下压）',
+    { id: 'air-axp90-x47-full', kind: 'AIR', model: '利民 Thermalright AXP90-X47 FULL（全铜下压）', heightMm: 47,
       pumpWatts: 0, fanCount: 1, wattPerFan: 2.16, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
       price: 0, confidence: 'estimate', source: 'thermalrightAXP90X47',
       note: '47mm 超薄全铜 ITX 下压风冷，TL-9015R 按 12V×0.18A 折算 2.16W；适合中低功耗 ITX；参考价未采集。' },
-    { id: 'air-nhl12s', kind: 'AIR', model: '猫头鹰 Noctua NH-L12S（70mm 下压）',
+    { id: 'air-nhl12s', kind: 'AIR', model: '猫头鹰 Noctua NH-L12S（70mm 下压）', heightMm: 70,
       pumpWatts: 0, fanCount: 1, wattPerFan: 1.56, radiator: 0, sockets: ['LGA1851', 'LGA1700', 'LGA1200', 'AM5', 'AM4'],
       price: 0, confidence: 'official', source: 'noctuaL12S',
       note: '70mm 下压风冷，单只 NF-A12x15 PWM 最大输入 1.56W；旧批次核对扣具；参考价未采集。' },
@@ -6915,6 +6916,7 @@ html[data-theme="light"] {
       note: '显卡限长 330–400mm 取决于电源挂档高度；选配副屏款请额外预留 USB 供电；参考价未采集。' },
     { id: 'case-fractal-terra', brand: '分形工艺 Fractal', model: 'Terra (ITX)',
       moboSupport: ['ITX'], gpuMaxLen: 322, psuFormFactor: ['SFX', 'SFX-L'],
+      coolerClearanceMaxMm: 77, coolerClearanceMinMm: 48, coolerClearanceSource: 'fractalTerraClearance',
       verticalGpu: true, radiatorSupport: '120（侧置仅限极短卡，常规建议风冷）', argbWatts: 0,
       price: 0, confidence: 'official', source: 'fractalTerra',
       note: '仅 ITX + SFX/SFX-L（限长130mm）；可调中脊需在风冷限高与显卡厚度间权衡，常规以风冷为主；参考价未采集。' },
@@ -7991,6 +7993,7 @@ html[data-theme="light"] {
         { label: '主板 / 机箱板型', checked: !!(mobo && pcCase) },
         { label: '显卡 / 机箱尺寸', checked: !!(aib && pcCase && !aib.generated && aib.confidence !== 'estimate') },
         { label: '散热器 / CPU', checked: !!(cooler && cpu) },
+        { label: '风冷 / 机箱限高', checked: hasAirCoolerClearance(cooler, pcCase) },
         { label: '存储 / 主板插槽', checked: !!(storageList.length && mobo) },
         { label: '电源 / 显卡接口', checked: !!(userPsu && userPsu.verified && (aib || gpu) && verificationComplete) },
         { label: '电源 / 机箱规格', checked: !!(userPsu && userPsu.verified && pcCase) }
@@ -8152,6 +8155,11 @@ html[data-theme="light"] {
   }
 
   /* ========================================================== 兼容性校验 = */
+  function hasAirCoolerClearance(cooler, pcCase) {
+    return !!(cooler && cooler.kind === 'AIR' && Number.isFinite(cooler.heightMm) && cooler.heightMm > 0 &&
+      pcCase && Number.isFinite(pcCase.coolerClearanceMaxMm) && pcCase.coolerClearanceMaxMm > 0);
+  }
+
   function checkCompatibility(cfg, ctx) {
     var out = [];
     var cpu = ctx.cpu, mobo = ctx.mobo, gpu = ctx.gpu, aib = ctx.aib;
@@ -8338,6 +8346,28 @@ html[data-theme="light"] {
         detail: cooler.model + ' 支持 ' + cooler.sockets.join(' / ') + '，CPU 为 ' + cpu.socket + '。',
         fix: '请更换扣具或选择支持 ' + cpu.socket + ' 的散热器。'
       });
+    }
+    /* ---- 风冷高度 ↔ 机箱限高 ---- */
+    if (hasAirCoolerClearance(cooler, pcCase)) {
+      var clearanceMax = pcCase.coolerClearanceMaxMm;
+      var clearanceMin = pcCase.coolerClearanceMinMm;
+      if (cooler.heightMm > clearanceMax) {
+        out.push({
+          level: 'error', code: 'CASE_COOLER_HEIGHT',
+          title: '散热器超出机箱限高',
+          detail: cooler.model + ' 高 ' + cooler.heightMm + ' mm，' + pcCase.model +
+                  ' 在最宽松条件下也仅支持 ' + clearanceMax + ' mm。',
+          fix: '请选择更矮的散热器或更换机箱；可调机箱还需核对实际安装档位。'
+        });
+      } else if (Number.isFinite(clearanceMin) && clearanceMin > 0 && cooler.heightMm > clearanceMin) {
+        out.push({
+          level: 'warn', code: 'CASE_COOLER_CLEARANCE_CONDITIONAL',
+          title: '散热器限高取决于机箱档位',
+          detail: cooler.model + ' 高 ' + cooler.heightMm + ' mm，' + pcCase.model +
+                  ' 的风冷限高随档位在 ' + clearanceMin + '–' + clearanceMax + ' mm 之间变化。',
+          fix: '请对照机箱官方限高表，确认中脊档位及显卡厚度；未核实前不能确认装得下。'
+        });
+      }
     }
     if (cooler && pcCase && cooler.radiator > 0) {
       var support = pcCase.radiatorSupport || '';
